@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BC Healthcare Community — Your Voice. Your Healthcare. Your North.</title>
+  <meta name="description" content="A grassroots community platform for BC residents and healthcare workers. Report issues, volunteer, and help build the solutions. Report healthcare issues, volunteer to help, follow the solutions being built — powered by Elias Range Stays." />
+  <link rel="stylesheet" href="brand.css" />
+  <style>
+
+    /* ── HERO ─────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 2rem 90px;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(200,160,70,0.12);
+      border: 1px solid rgba(200,160,70,0.3);
+      color: var(--gold);
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.4rem 1.1rem; border-radius: 100px;
+      margin-bottom: 2rem; position: relative; z-index: 1;
+    }
+    #hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.0;
+      margin-bottom: 0.4rem;
+      position: relative; z-index: 1;
+    }
+    #hero h1 .gold { color: var(--gold); }
+    #hero h1 .sky  { color: #7ab8e8; }
+    .hero-tagline {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,0.5);
+      font-weight: 400; letter-spacing: 0.06em;
+      margin-bottom: 1.5rem;
+      position: relative; z-index: 1;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.62);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      position: relative; z-index: 1;
+    }
+    .hero-form {
+      display: flex; gap: 0.75rem;
+      max-width: 460px; width: 100%;
+      margin: 0 auto 0.75rem;
+      position: relative; z-index: 1;
+    }
+    .hero-form input {
+      flex: 1; padding: 0.9rem 1.2rem;
+      border: none; border-radius: var(--radius-sm);
+      font-size: 1rem; background: rgba(255,255,255,0.95);
+      color: var(--dark); outline: none;
+    }
+    .hero-form input::placeholder { color: #9ca3af; }
+    .hero-note { color: rgba(255,255,255,0.3); font-size: 0.78rem; position: relative; z-index: 1; }
+    .hero-stats {
+      display: flex; gap: 3.5rem; justify-content: center;
+      margin-top: 4.5rem; flex-wrap: wrap;
+      position: relative; z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 3rem;
+    }
+    .hero-stat .num {
+      font-family: var(--font-display);
+      font-size: 2.4rem; font-weight: 900;
+      color: var(--gold); display: block; line-height: 1;
+    }
+    .hero-stat .lbl {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-top: 0.3rem; display: block;
+    }
+    .pulse-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      position: absolute; bottom: 2rem; left: 50%; opacity: 0.4;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.2} 50%{opacity:0.6} }
+
+    /* ── CRISIS STRIP ─────────────────────────────────── */
+    #crisis {
+      background: linear-gradient(135deg, #1a0808 0%, #2d0f0f 100%);
+      border-top: 2px solid rgba(192,57,43,0.4);
+      border-bottom: 2px solid rgba(192,57,43,0.4);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .crisis-inner { max-width: 900px; margin: 0 auto; }
+    .crisis-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #e74c3c; font-weight: 700; margin-bottom: 0.75rem; display: block; }
+    .crisis-stats { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+    .c-stat .c-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: #e74c3c; display: block; line-height: 1; }
+    .c-stat .c-lbl { color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.08em; margin-top: 0.25rem; display: block; }
+
+    /* ── MISSION ──────────────────────────────────────── */
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .mission-quote {
+      font-family: var(--font-display);
+      font-style: italic; font-size: 1.4rem;
+      color: var(--forest); line-height: 1.5;
+      padding-left: 1.5rem;
+      border-left: 3px solid var(--gold);
+      margin: 1.8rem 0;
+    }
+    .pillars { display: flex; flex-direction: column; gap: 1rem; }
+    .pillar {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--off-white); border-radius: var(--radius-md);
+      border: 1px solid var(--border); transition: all 0.2s;
+    }
+    .pillar:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); }
+    .pillar-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .pillar h4 { font-size: 0.92rem; font-weight: 700; color: var(--forest); margin-bottom: 0.2rem; }
+    .pillar p { font-size: 0.85rem; color: var(--grey); line-height: 1.55; }
+
+    /* ── ISSUES ───────────────────────────────────────── */
+    .issues-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .issue-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.8rem 1.5rem;
+      transition: all 0.22s; cursor: default;
+    }
+    .issue-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(200,160,70,0.35); }
+    .issue-card.submit { border-style: dashed; cursor: pointer; }
+    .issue-card.submit:hover { border-color: var(--gold); }
+    .issue-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .issue-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--forest); margin-bottom: 0.5rem; }
+    .issue-card p { font-size: 0.85rem; color: var(--grey); line-height: 1.6; }
+
+    /* ── VOICE / SUBMIT ISSUE ─────────────────────────── */
+    .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .voice-form-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .voice-form-card h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--forest); margin-bottom: 0.4rem; }
+    .voice-form-card > p { color: var(--grey); font-size: 0.88rem; margin-bottom: 1.8rem; }
+    .form-submit-btn {
+      width: 100%; background: var(--gold); color: var(--forest);
+      border: none; padding: 0.95rem; border-radius: var(--radius-sm);
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+      transition: all 0.2s; margin-top: 0.5rem;
+    }
+    .form-submit-btn:hover { background: var(--gold-dark); box-shadow: var(--shadow-gold); transform: translateY(-1px); }
+    .voice-why { display: flex; flex-direction: column; gap: 1.2rem; }
+    .voice-why-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem; background: var(--off-white);
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+    }
+    .voice-why-item .vw-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .voice-why-item h4 { font-size: 0.88rem; font-weight: 700; color: var(--forest); margin-bottom: 0.2rem; }
+    .voice-why-item p { font-size: 0.82rem; color: var(--grey); line-height: 1.5; }
+
+    /* ── VOLUNTEER ────────────────────────────────────── */
+    .vol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 2.5rem; }
+    .vol-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,160,70,0.2);
+      border-radius: var(--radius-lg); padding: 2rem 1.5rem;
+      text-align: center; transition: all 0.2s;
+    }
+    .vol-card:hover { background: rgba(200,160,70,0.1); border-color: rgba(200,160,70,0.4); }
+    .vol-icon { font-size: 2.2rem; display: block; margin-bottom: 1rem; }
+    .vol-card h3 { color: var(--gold); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .vol-card p { color: rgba(255,255,255,0.55); font-size: 0.86rem; line-height: 1.6; }
+    .vol-card .badge { margin-top: 1rem; }
+
+    /* ── SOLUTION PROGRESS ────────────────────────────── */
+    .progress-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .progress-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.8rem;
+      transition: all 0.2s;
+    }
+    .progress-card:hover { box-shadow: var(--shadow-md); }
+    .progress-card h3 { color: var(--sky); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .progress-card p { font-size: 0.88rem; color: var(--grey); line-height: 1.6; }
+    .progress-bar-wrap { background: var(--light); border-radius: 100px; height: 6px; margin: 1rem 0 0.5rem; overflow: hidden; }
+    .progress-bar { background: var(--sky); height: 100%; border-radius: 100px; transition: width 1s ease; }
+    .progress-pct { font-size: 0.75rem; color: var(--grey); }
+
+    /* ── MEDIA / STORIES ──────────────────────────────── */
+    .media-tabs { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .media-tab {
+      padding: 0.5rem 1.2rem; border-radius: 100px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      border: 1.5px solid var(--border); background: var(--white);
+      color: var(--grey); transition: all 0.2s;
+    }
+    .media-tab.active { background: var(--forest); color: var(--white); border-color: var(--forest); }
+    .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .media-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      transition: all 0.22s;
+    }
+    .media-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .media-thumb {
+      height: 140px; background: linear-gradient(135deg, var(--forest) 0%, var(--forest-mid) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem;
+    }
+    .media-thumb.podcast { background: linear-gradient(135deg, #3d1a6e 0%, #5d2a9e 100%); }
+    .media-thumb.blog    { background: linear-gradient(135deg, var(--forest) 0%, #1a4a2e 100%); }
+    .media-thumb.news    { background: linear-gradient(135deg, #1a2a4a 0%, var(--sky) 100%); }
+    .media-body { padding: 1.25rem; }
+    .media-body .media-type { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; display: block; }
+    .media-body h4 { font-size: 0.93rem; font-weight: 700; color: var(--forest); margin-bottom: 0.35rem; line-height: 1.35; }
+    .media-body p { font-size: 0.82rem; color: var(--grey); line-height: 1.5; }
+    .media-body .media-meta { font-size: 0.75rem; color: var(--grey); margin-top: 0.6rem; }
+
+    /* ── EVENTS ───────────────────────────────────────── */
+    .events-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+    .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .event-card {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.5rem; background: var(--white);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      transition: all 0.2s;
+    }
+    .event-card:hover { box-shadow: var(--shadow-md); border-color: rgba(200,160,70,0.3); }
+    .event-date {
+      flex-shrink: 0; width: 56px; height: 60px;
+      background: var(--forest); border-radius: var(--radius-md);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .event-date .month { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+    .event-date .day { font-size: 1.6rem; font-weight: 900; line-height: 1; font-family: var(--font-display); color: white; }
+    .event-info h4 { font-size: 0.95rem; font-weight: 700; color: var(--forest); margin-bottom: 0.3rem; }
+    .event-info p { font-size: 0.84rem; color: var(--grey); line-height: 1.5; }
+
+    /* ── JOIN ─────────────────────────────────────────── */
+    .join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .join-form-card {
+      background: var(--light); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 2.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    .join-form-card h3 { font-family: var(--font-display); font-size: 1.4rem; color: var(--forest); margin-bottom: 0.4rem; }
+    .join-form-card > p { color: var(--grey); font-size: 0.88rem; margin-bottom: 1.8rem; }
+    .ways-list { display: flex; flex-direction: column; gap: 1rem; }
+    .way-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 1.2rem; background: var(--off-white);
+      border-radius: var(--radius-md); border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .way-item:hover { border-color: var(--gold); }
+    .way-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .way-item h4 { font-size: 0.88rem; font-weight: 700; color: var(--forest); margin-bottom: 0.15rem; }
+    .way-item p { font-size: 0.82rem; color: var(--grey); line-height: 1.4; }
+
+    /* ── RECOGNITION ──────────────────────────────────── */
+    .recognition-strip {
+      background: rgba(200,160,70,0.06);
+      border: 1px solid rgba(200,160,70,0.2);
+      border-radius: var(--radius-lg);
+      padding: 2rem; margin: 3rem 0 0;
+      display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+    }
+    .rec-icon { font-size: 2.5rem; flex-shrink: 0; }
+    .rec-body h3 { font-size: 1rem; font-weight: 700; color: var(--forest); margin-bottom: 0.3rem; }
+    .rec-body p { font-size: 0.87rem; color: var(--grey); line-height: 1.6; }
+    .rec-levels { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem; }
+    .rec-level { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.4rem 0.9rem; font-size: 0.78rem; font-weight: 600; color: var(--forest); }
+    .rec-level.gold { background: var(--gold-light); border-color: rgba(200,160,70,0.3); color: var(--gold-dark); }
+
+    /* ── ABOUT ────────────────────────────────────────── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .value-item {
+      padding: 1.2rem; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md);
+    }
+    .value-icon { font-size: 1.4rem; margin-bottom: 0.5rem; display: block; }
+    .value-item h4 { font-size: 0.85rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+    .value-item p { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+    /* ── NEWSLETTER ───────────────────────────────────── */
+    #newsletter { text-align: center; }
+    .newsletter-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; max-width: 480px; margin: 0 auto; }
+    .newsletter-form input { flex: 1; min-width: 200px; padding: 0.9rem 1.2rem; border: none; border-radius: var(--radius-sm); font-size: 1rem; outline: none; }
+    .newsletter-note { color: rgba(255,255,255,0.25); font-size: 0.78rem; margin-top: 1rem; }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .mission-grid, .voice-grid, .join-grid, .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .progress-cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .issues-grid, .vol-grid, .media-grid { grid-template-columns: 1fr 1fr; }
+      .events-grid { grid-template-columns: 1fr; }
+      .about-values { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 2rem; }
+      .hero-form { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .issues-grid, .vol-grid, .media-grid, .about-values { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="sf-nav" id="mainNav"></nav>
+
+<!-- HERO -->
+<section id="hero" class="hero-bg">
+  <div class="hero-badge">🌲 &nbsp; British Columbia &amp; Beyond</div>
+  <h1>Northern Health<br><span class="gold">Community</span></h1>
+  <p class="hero-tagline">Your voice. Your community. Better healthcare.</p>
+  <p class="hero-sub">A grassroots platform for BC residents, healthcare workers, and communities who refuse to accept that geography should determine your access to care. Report it. Shape it. Build it.</p>
+
+  <form class="hero-form" onsubmit="return false;">
+    <input type="email" placeholder="Your email address" />
+    <button class="btn btn-gold" type="submit">Join the Community</button>
+  </form>
+  <p class="hero-note">Free to join · No spam · Your feedback shapes the solutions</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="num">5M+</span><span class="lbl">BC residents affected by rural health gaps</span></div>
+    <div class="hero-stat"><span class="num">6</span><span class="lbl">Hospitals we work with</span></div>
+    <div class="hero-stat"><span class="num">34+</span><span class="lbl">Healthcare workers housed</span></div>
+    <div class="hero-stat"><span class="num">1 in 3</span><span class="lbl">BC residents without a GP</span></div>
+  </div>
+
+  <div class="pulse-line"></div>
+</section>
+
+<!-- CRISIS STRIP -->
+<section id="crisis">
+  <div class="crisis-inner">
+    <span class="crisis-label">⚠️ The Crisis — Right Now</span>
+    <p style="color:rgba(255,255,255,0.65);font-size:1rem;max-width:620px;margin:0 auto;">Emergency departments across rural and northern BC close regularly due to staffing shortages. When they close, patients drive hours on dangerous roads. Physicians decline positions because there's nowhere to live. This is the reality for hundreds of thousands of BC residents. Together, we're changing it.</p>
+    <div class="crisis-stats">
+      <div class="c-stat"><span class="c-num">88 km</span><span class="c-lbl">Nearest backup ER when DC closes</span></div>
+      <div class="c-stat"><span class="c-num">$1M+</span><span class="c-lbl">Annual cost per unfilled physician</span></div>
+      <div class="c-stat"><span class="c-num">Zero</span><span class="c-lbl">Competing housing solutions in this market</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="sf-section">
+  <div class="container">
+    <div class="mission-grid">
+      <div>
+        <span class="section-label">Why We Exist</span>
+        <h2 class="display display-sm" style="color:var(--forest)">Every BC community deserves real healthcare access</h2>
+        <div class="gold-rule"></div>
+        <blockquote class="mission-quote">"The people who live here know what's broken. We built a place where that knowledge becomes action."</blockquote>
+        <p style="color:var(--grey);font-size:1rem;line-height:1.8;">Real stories. Real data. Real solutions being built. We're not waiting for government to fix this — we're building the infrastructure, housing the workers, and bringing the community along with us.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span class="pillar-icon">🏥</span><div><h4>Healthcare-Focused</h4><p>Every issue we track, every solution we build, connects back to getting stable healthcare access for communities across British Columbia.</p></div></div>
+        <div class="pillar"><span class="pillar-icon">📣</span><div><h4>Your Voice First</h4><p>What you report shapes what we build. Community input drives the issues we tackle and the solutions we fund.</p></div></div>
+        <div class="pillar"><span class="pillar-icon">🏗️</span><div><h4>Actually Building</h4><p>Elias Range Stays and Elias Range Development are actively constructing workforce housing for healthcare workers — this isn't advocacy alone.</p></div></div>
+        <div class="pillar"><span class="pillar-icon">🤝</span><div><h4>Everyone Can Help</h4><p>You don't need to be a builder or a politician to make a difference. Volunteer, share your story, attend events — every bit matters.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ISSUES -->
+<section id="issues" class="sf-section-light">
+  <div class="container">
+    <span class="section-label">The Issues</span>
+    <h2 class="display display-sm" style="color:var(--forest)">What's broken in BC healthcare</h2>
+    <div class="gold-rule"></div>
+    <p style="color:var(--grey);font-size:1rem;max-width:580px;line-height:1.7;margin-bottom:3rem;">These aren't abstract problems. They're happening to real people in communities across BC — right now. Tell us what you're experiencing and we'll track it, amplify it, and feed it into the solutions we're building.</p>
+
+    <div class="issues-grid">
+      <div class="issue-card">
+        <span class="issue-icon">🏥</span>
+        <h3>Hospital &amp; Emergency Department Closures</h3>
+        <p>ED closures due to staffing shortages. Reduced hours. Services cut without notice. Share what's happening in your community.</p>
+        <div class="mt-2"><span class="badge badge-red">Active Issue</span></div>
+      </div>
+      <div class="issue-card">
+        <span class="issue-icon">👨‍⚕️</span>
+        <h3>Healthcare Staffing Shortages</h3>
+        <p>No family doctor. Long waits. Locums rotating through. Nurses leaving. Tell us the staffing reality where you live.</p>
+        <div class="mt-2"><span class="badge badge-red">Active Issue</span></div>
+      </div>
+      <div class="issue-card">
+        <span class="issue-icon">🏠</span>
+        <h3>Healthcare Worker Housing</h3>
+        <p>Workers who want to come but can't find anywhere to live. This is the root cause — and the problem we're solving directly.</p>
+        <div class="mt-2"><span class="badge badge-gold">Being Solved</span></div>
+      </div>
+      <div class="issue-card">
+        <span class="issue-icon">🚗</span>
+        <h3>Access &amp; Distance</h3>
+        <p>Driving hours for basic care. Highway conditions in emergencies. Rural communities left behind. Tell us your distance stories.</p>
+        <div class="mt-2"><span class="badge badge-red">Active Issue</span></div>
+      </div>
+      <div class="issue-card">
+        <span class="issue-icon">🧠</span>
+        <h3>Mental Health &amp; Addiction Services</h3>
+        <p>Near-zero acute mental health resources in many northern communities. Long waits for addiction support. What's missing near you?</p>
+        <div class="mt-2"><span class="badge badge-red">Active Issue</span></div>
+      </div>
+      <div class="issue-card submit" onclick="document.getElementById('voice').scrollIntoView({behavior:'smooth'})">
+        <span class="issue-icon">💬</span>
+        <h3>Your Issue Here</h3>
+        <p>Something else is broken in your community. Tell us. We'll research it, track it, and make sure it's part of the solution.</p>
+        <div class="mt-2"><span class="badge badge-forest">Submit Yours →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUR VOICE -->
+<section id="voice" class="sf-section">
+  <div class="container">
+    <div class="voice-grid">
+      <div class="voice-form-card">
+        <h3>Submit Your Issue or Story</h3>
+        <p>Tell us what you've experienced. Your story directly shapes our advocacy, our building plans, and our community work.</p>
+        <div class="sf-field"><label>Your Name</label><input type="text" placeholder="First name is fine" /></div>
+        <div class="sf-field"><label>Your Community</label>
+          <select>
+            <option value="">Select your community</option>
+            <optgroup label="Northeast BC">
+            <option>Dawson Creek</option>
+            <option>Fort St. John</option>
+            <option>Chetwynd</option>
+            <option>Tumbler Ridge</option>
+            <option>Hudson's Hope</option>
+            </optgroup>
+            <optgroup label="Northern BC">
+            <option>Prince George</option>
+            <option>Smithers</option>
+            <option>Terrace</option>
+            <option>Prince Rupert</option>
+            <option>Fort Nelson</option>
+            </optgroup>
+            <optgroup label="Interior BC">
+            <option>Williams Lake</option>
+            <option>Quesnel</option>
+            <option>100 Mile House</option>
+            <option>Kamloops</option>
+            <option>Merritt</option>
+            <option>Revelstoke</option>
+            </optgroup>
+            <optgroup label="Vancouver Island / Coast">
+            <option>Campbell River</option>
+            <option>Port Hardy</option>
+            <option>Powell River</option>
+            <option>Alert Bay</option>
+            </optgroup>
+            <optgroup label="First Nations Communities">
+            <option>First Nations Community — Northeast BC</option>
+            <option>First Nations Community — Northern BC</option>
+            <option>First Nations Community — Interior BC</option>
+            <option>First Nations Community — Island / Coast</option>
+            </optgroup>
+            <option>Other BC Community</option>
+          </select>
+        </div>
+        <div class="sf-field"><label>What are you experiencing?</label>
+          <select>
+            <option value="">Select issue type</option>
+            <option>ED closure / reduced hours</option>
+            <option>No family doctor</option>
+            <option>Healthcare worker left / position unfilled</option>
+            <option>Long travel distance for care</option>
+            <option>Mental health / addiction services missing</option>
+            <option>Emergency response delay</option>
+            <option>Housing affecting healthcare access</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="sf-field"><label>Your story (optional but powerful)</label><textarea placeholder="What happened? What did you have to do? Who was affected? The more specific, the stronger the case for change."></textarea></div>
+        <div class="sf-field"><label>Email (to follow up with you)</label><input type="email" placeholder="your@email.com — never shared publicly" /></div>
+        <button class="form-submit-btn">Submit Your Story →</button>
+        <p style="font-size:0.78rem;color:var(--grey);margin-top:0.75rem;text-align:center;">Your story may be shared anonymously in our advocacy work unless you ask us not to.</p>
+      </div>
+
+      <div>
+        <span class="section-label">Why Your Voice Matters</span>
+        <h2 class="display display-sm" style="color:var(--forest);margin-bottom:0.5rem;">The community is the evidence</h2>
+        <div class="gold-rule"></div>
+        <p style="color:var(--grey);margin-bottom:1.8rem;line-height:1.75;">Every story submitted here feeds directly into our parliamentary advocacy, our media outreach, and our building plans. You're not filing a complaint into a void — you're building the case for change.</p>
+        <div class="voice-why">
+          <div class="voice-why-item"><span class="vw-icon">🏛️</span><div><h4>Feeds Our MP Package</h4><p>Your stories go directly into the briefings we hand to elected officials. Personal accounts are the most powerful political tool available.</p></div></div>
+          <div class="voice-why-item"><span class="vw-icon">📰</span><div><h4>Powers Media Coverage</h4><p>Journalists need real stories, not statistics. Your experience — with permission — gives this crisis a human face that moves coverage.</p></div></div>
+          <div class="voice-why-item"><span class="vw-icon">🏗️</span><div><h4>Shapes What We Build</h4><p>The communities with the most documented need are where we prioritize next. Your submission directly influences our development roadmap.</p></div></div>
+          <div class="voice-why-item"><span class="vw-icon">🔒</span><div><h4>Always Your Choice</h4><p>You control how your story is used. Anonymous, named, or kept completely private — we follow your lead.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE SOLUTION — PROGRESS -->
+<section id="solution" class="sf-section-sky">
+  <div class="container">
+    <span class="section-label">The Solution in Progress</span>
+    <h2 class="display display-sm" style="color:var(--forest)">What's Being Built — Right Now</h2>
+    <div class="gold-rule"></div>
+    <p style="color:var(--grey);font-size:1rem;max-width:580px;line-height:1.7;margin-bottom:2.5rem;">Elias Range Development has submitted a Phase 1 application to NRCan's Off Site Construction Challenge. Here's where things stand. As a community member, you're part of the coalition pushing this forward.</p>
+
+    <div class="progress-cards">
+      <div class="progress-card">
+        <span class="badge badge-green" style="margin-bottom:0.75rem;">✓ Complete</span>
+        <h3>NRCan OSCC Phase 1 Application</h3>
+        <p>32 modular housing units + 3 commercial spaces submitted to Natural Resources Canada. Partners: Northern Health, City of Dawson Creek, YMCA BC.</p>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%;"></div></div>
+        <span class="progress-pct">Submitted March 2026</span>
+      </div>
+      <div class="progress-card">
+        <span class="badge badge-gold" style="margin-bottom:0.75rem;">In Progress</span>
+        <h3>Development Permit — Dawson Creek</h3>
+        <p>DP submission in progress for 10620 10th Street. BOS Studio Architecture managing design and approvals.</p>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:45%;background:var(--gold);"></div></div>
+        <span class="progress-pct">~45% complete — Q1 2026 submission</span>
+      </div>
+      <div class="progress-card">
+        <span class="badge badge-sky" style="margin-bottom:0.75rem;">Active</span>
+        <h3>Parliamentary Advocacy — MP Bob Zimmer</h3>
+        <p>Full briefing package delivered to Peace River–Westlock MP. Three specific asks for ministerial action now in progress.</p>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:60%;background:var(--sky);"></div></div>
+        <span class="progress-pct">Package delivered — awaiting response</span>
+      </div>
+      <div class="progress-card">
+        <span class="badge badge-grey" style="margin-bottom:0.75rem;">Upcoming</span>
+        <h3>Construction — Modular Build</h3>
+        <p>32 purpose-built units for healthcare workers. Modular / offsite construction — 6–12 month deployment once funded. Target: 2027.</p>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="width:15%;"></div></div>
+        <span class="progress-pct">Pending OSCC grant confirmation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer" class="sf-section-dark">
+  <div class="container">
+    <span class="section-label">Get Involved</span>
+    <h2 class="display display-sm" style="color:var(--white)">There Are Real Ways to Help</h2>
+    <div class="gold-rule"></div>
+    <p style="color:rgba(255,255,255,0.55);font-size:1rem;max-width:580px;line-height:1.7;margin-bottom:0;">You don't need to be a politician or a developer to be part of the solution. Here's where community members are making a real difference.</p>
+
+    <div class="vol-grid">
+      <div class="vol-card">
+        <span class="vol-icon">📣</span>
+        <h3>Community Ambassador</h3>
+        <p>Active in your community? Help spread the word in Dawson Creek, Fort St. John, Chetwynd, and beyond. Be the local voice for this work.</p>
+        <div class="mt-2"><span class="badge badge-gold">Open</span></div>
+      </div>
+      <div class="vol-card">
+        <span class="vol-icon">✍️</span>
+        <h3>Story Collector</h3>
+        <p>Know someone affected by the healthcare crisis? Help us document their experience. Personal accounts are our most powerful advocacy tool.</p>
+        <div class="mt-2"><span class="badge badge-gold">Open</span></div>
+      </div>
+      <div class="vol-card">
+        <span class="vol-icon">🔬</span>
+        <h3>Research Volunteer</h3>
+        <p>Track ED closure dates, gather local data, help us build the evidence base that makes our submissions bulletproof.</p>
+        <div class="mt-2"><span class="badge badge-gold">Open</span></div>
+      </div>
+      <div class="vol-card">
+        <span class="vol-icon">📸</span>
+        <h3>Content Creator</h3>
+        <p>Photography, video, design, social media. Help us tell this story visually for the public campaign.</p>
+        <div class="mt-2"><span class="badge badge-gold">Open</span></div>
+      </div>
+      <div class="vol-card">
+        <span class="vol-icon">✉️</span>
+        <h3>Letter Writer</h3>
+        <p>We provide the template. You personalize and send. Letters from residents carry weight in Ottawa. One letter from you matters.</p>
+        <div class="mt-2"><span class="badge badge-green">High Impact</span></div>
+      </div>
+      <div class="vol-card">
+        <span class="vol-icon">🏥</span>
+        <h3>Healthcare Worker Liaison</h3>
+        <p>Work in healthcare anywhere in BC? You have insights no one else does. Help us understand what workers actually need.</p>
+        <div class="mt-2"><span class="badge badge-green">High Impact</span></div>
+      </div>
+    </div>
+
+    <div class="recognition-strip">
+      <span class="rec-icon">🏅</span>
+      <div class="rec-body">
+        <h3>Community Recognition Program</h3>
+        <p>Everyone who contributes gets recognized — publicly, meaningfully, and in proportion to their impact. This is how communities build things that last.</p>
+        <div class="rec-levels">
+          <span class="rec-level">🌱 Supporter — Joined &amp; Shared</span>
+          <span class="rec-level">⭐ Contributor — Story or Research</span>
+          <span class="rec-level gold">🏅 Champion — Active Volunteer</span>
+          <span class="rec-level gold">🌟 Founding Builder — Core Team</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES & MEDIA -->
+<section id="media" class="sf-section">
+  <div class="container">
+    <span class="section-label">Stories &amp; Media</span>
+    <h2 class="display display-sm" style="color:var(--forest)">The newsletter, the podcast, the blog</h2>
+    <div class="gold-rule"></div>
+    <p style="color:var(--grey);font-size:1rem;max-width:580px;line-height:1.7;margin-bottom:2rem;">Stay connected to what's happening — the real stories from BC communities, the latest on the build, and the community conversations driving change.</p>
+
+    <div class="media-tabs">
+      <div class="media-tab active">All</div>
+      <div class="media-tab">Newsletter</div>
+      <div class="media-tab">Podcast</div>
+      <div class="media-tab">Blog</div>
+    </div>
+
+    <div class="media-grid">
+      <div class="media-card">
+        <div class="media-thumb blog">📝</div>
+        <div class="media-body">
+          <span class="media-type">Blog</span>
+          <h4>Why Dawson Creek's ED Keeps Closing — And What's Being Done About It</h4>
+          <p>The root cause isn't doctors refusing to come. It's that there's nowhere for them to live when they get here.</p>
+          <span class="media-meta">March 2026 · 5 min read</span>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="media-thumb podcast">🎙️</div>
+        <div class="media-body">
+          <span class="media-type">Podcast</span>
+          <h4>Ep. 1 — Austin Neill: Building the Solution the North Has Been Waiting For</h4>
+          <p>Founder of Elias Range Stays on what it takes to house healthcare workers in remote northern communities.</p>
+          <span class="media-meta">Coming April 2026 · ~35 min</span>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="media-thumb news">📬</div>
+        <div class="media-body">
+          <span class="media-type">Newsletter</span>
+          <h4>The BC Healthcare Dispatch — Issue 1</h4>
+          <p>OSCC submitted. MP package delivered. 32 units closer to reality. Here's where things stand and what comes next.</p>
+          <span class="media-meta">March 2026 · Weekly</span>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="media-thumb blog">💬</div>
+        <div class="media-body">
+          <span class="media-type">Community Story</span>
+          <h4>"I Drove Myself" — Real Accounts of Healthcare Access in Peace Country</h4>
+          <p>Three residents share what happened when the nearest emergency room closed and the ambulance was 45 minutes away.</p>
+          <span class="media-meta">March 2026 · 8 min read</span>
+        </div>
+      </div>
+      <div class="media-card">
+        <div class="media-thumb podcast">🎙️</div>
+        <div class="media-body">
+          <span class="media-type">Podcast</span>
+          <h4>Ep. 2 — A Nurse Explains Why She Left Dawson Creek</h4>
+          <p>She wanted to stay. The housing wasn't there. An honest conversation about what it's really like to work in northern healthcare.</p>
+          <span class="media-meta">Coming May 2026</span>
+        </div>
+      </div>
+      <div class="media-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;border-style:dashed;cursor:pointer;">
+        <span style="font-size:2rem;margin-bottom:0.75rem;">✍️</span>
+        <h4 style="font-size:0.93rem;font-weight:700;color:var(--forest);text-align:center;">Share Your Story</h4>
+        <p style="font-size:0.82rem;color:var(--grey);text-align:center;margin-top:0.3rem;">Got a story from BC healthcare? We want to hear it — and share it with the world.</p>
+        <span class="badge badge-gold" style="margin-top:0.75rem;">Submit Yours →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="sf-section-light">
+  <div class="container">
+    <div class="events-top">
+      <div>
+        <span class="section-label">Events</span>
+        <h2 class="display display-sm" style="color:var(--forest)">Join us in person and online</h2>
+        <div class="gold-rule"></div>
+      </div>
+      <a href="platform.html" class="btn btn-gold">Get Notified</a>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-date"><span class="month">Apr</span><span class="day">2026</span></div>
+        <div class="event-info">
+          <h4>BC Healthcare Community — Founding Gathering</h4>
+          <p>First open community meeting for Dawson Creek and Peace Country. Share your experience, shape the platform, meet the team.</p>
+          <div class="mt-2"><span class="badge badge-green">🟢 Open to All — Dawson Creek</span></div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date" style="background:var(--forest-mid)"><span class="month">May</span><span class="day" style="font-size:1.1rem;font-weight:800;padding-top:4px">TBD</span></div>
+        <div class="event-info">
+          <h4>Coffee &amp; Community — Monthly Meetup</h4>
+          <p>No agenda, no speeches. Healthcare workers, residents, and community members talking about what matters.</p>
+          <div class="mt-2"><span class="badge badge-gold">Casual · Monthly</span></div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date" style="background:#2a4a6e"><span class="month">Jun</span><span class="day" style="font-size:1.1rem;font-weight:800;padding-top:4px">TBD</span></div>
+        <div class="event-info">
+          <h4>Healthcare Housing Forum — The Solution Unveiled</h4>
+          <p>Deep dive into the Dawson Creek hub project. Development plans, OSCC update, and what community members can do to help.</p>
+          <div class="mt-2"><span class="badge badge-sky">🎙️ Panel Event</span></div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-date" style="background:#5a3a00"><span class="month">2026</span><span class="day" style="font-size:1rem;font-weight:800;padding-top:4px">Fall</span></div>
+        <div class="event-info">
+          <h4>BC Healthcare Community Summit</h4>
+          <p>Community leaders, healthcare workers, government partners, and residents together. Building the future of northern healthcare.</p>
+          <div class="mt-2"><span class="badge badge-gold">⭐ Major Event</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join" class="sf-section">
+  <div class="container">
+    <div class="join-grid">
+      <div class="join-form-card">
+        <h3>Join the Community</h3>
+        <p>60 seconds. Free forever. Be part of the solution being built across BC.</p>
+        <div class="sf-field"><label>First Name</label><input type="text" placeholder="Your first name" /></div>
+        <div class="sf-field"><label>Email Address</label><input type="email" placeholder="your@email.com" /></div>
+        <div class="sf-field">
+          <label>Your Community</label>
+          <select>
+            <option value="">Select your community</option>
+            <option>Dawson Creek</option>
+            <option>Fort St. John</option>
+            <option>Chetwynd</option>
+            <option>Tumbler Ridge</option>
+            <option>Hudson's Hope</option>
+            <option>Peace River Area</option>
+            <option>First Nations Community — Peace Region</option>
+            <option>Other BC Community</option>
+          </select>
+        </div>
+        <div class="sf-field">
+          <label>I am a… (optional)</label>
+          <select>
+            <option value="">Select role</option>
+            <option>BC resident</option>
+            <option>Healthcare worker in BC</option>
+            <option>Healthcare worker considering a BC community</option>
+            <option>Community leader / elected official</option>
+            <option>Journalist / researcher</option>
+            <option>Business owner</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="sf-field"><label>What matters most to you? (optional)</label><textarea placeholder="ED closures, housing, staffing, mental health, travel distances…" rows="3"></textarea></div>
+        <button class="form-submit-btn">Join the Community →</button>
+      </div>
+
+      <div>
+        <span class="section-label">More Than a Newsletter</span>
+        <h2 class="display display-sm" style="color:var(--forest);margin-bottom:0.5rem;">Real ways to be part of this</h2>
+        <div class="gold-rule"></div>
+        <p style="color:var(--grey);margin-bottom:1.8rem;line-height:1.7;">From reading the weekly dispatch to volunteering on the ground in Dawson Creek — there's a place for you in this community.</p>
+        <div class="ways-list">
+          <div class="way-item"><span class="way-icon">📬</span><div><h4>The BC Healthcare Dispatch</h4><p>Weekly update on the build, the advocacy, the stories. Everything that's happening — straight to your inbox.</p></div></div>
+          <div class="way-item"><span class="way-icon">💬</span><div><h4>Submit Your Issue or Story</h4><p>Your experience feeds directly into our advocacy and building decisions. The community is the evidence.</p></div></div>
+          <div class="way-item"><span class="way-icon">🤝</span><div><h4>Volunteer in Your Community</h4><p>Ambassador, researcher, story collector, content creator — real roles, real impact, public recognition.</p></div></div>
+          <div class="way-item"><span class="way-icon">✉️</span><div><h4>Write to Your MP</h4><p>We provide the template. You send it. Letters from residents carry weight that no professional lobbyist can replicate.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sf-section-dark">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-label">About This Platform</span>
+        <h2 class="display display-sm" style="color:var(--white);margin-bottom:0.5rem;">Built by people solving the problem</h2>
+        <div class="gold-rule"></div>
+        <p style="color:rgba(255,255,255,0.6);margin-bottom:1.2rem;line-height:1.75;">Elias Range Stays has been housing healthcare workers across BC since 2022 — from Northern BC to the Interior and beyond. We've seen the problem up close: workers who want to come but can't find a home, communities that want care but can't keep staff. This platform exists because the advocacy has to go alongside the building.</p>
+        <p style="color:rgba(255,255,255,0.5);line-height:1.75;">Squamish Future showed us how a grassroots community platform changes the political conversation. We're bringing the same model to BC healthcare.</p>
+        <div class="about-values">
+          <div class="value-item"><span class="value-icon">🌲</span><h4>Northern First</h4><p>Built for and by people who live and work in the North.</p></div>
+          <div class="value-item"><span class="value-icon">🏗️</span><h4>Actually Building</h4><p>Not just advocacy — real units, real construction, real housing.</p></div>
+          <div class="value-item"><span class="value-icon">🤲</span><h4>Community-Powered</h4><p>Your stories and data shape every decision we make.</p></div>
+          <div class="value-item"><span class="value-icon">🔓</span><h4>Transparent</h4><p>Our progress, our partnerships, our finances — open.</p></div>
+        </div>
+      </div>
+      <div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(200,160,70,0.18);border-radius:var(--radius-lg);overflow:hidden;">
+          <div style="background:rgba(200,160,70,0.1);padding:1.2rem 1.5rem;border-bottom:1px solid rgba(200,160,70,0.15);">
+            <h3 style="color:var(--gold);font-size:0.95rem;font-weight:700;">Elias Range — The Full Picture</h3>
+          </div>
+          <div style="padding:1.2rem 1.5rem;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.6rem;">🏢 Elias Range Stays — Operations</span>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:0.3rem;">
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>34+ units under management</li>
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>6 hospitals served across BC</li>
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>24/7 managed housing, single invoice model</li>
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>~40% below hotel rates for healthcare employers</li>
+            </ul>
+          </div>
+          <div style="padding:1.2rem 1.5rem;">
+            <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:0.6rem;">🏗️ Elias Range Development — Building</span>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:0.3rem;">
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>32-unit modular hub — Dawson Creek (submitted)</li>
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>NRCan OSCC Phase 1 application active</li>
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>Northern Health + City of DC + YMCA BC partners</li>
+              <li style="font-size:0.84rem;color:rgba(255,255,255,0.5);padding-left:1rem;position:relative;"><span style="position:absolute;left:0;color:var(--gold);opacity:0.6;">→</span>Replicable template for 60+ Northern Health communities</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="professional.html" class="btn btn-outline-gold">Healthcare Professional Portal →</a>
+          <a href="#join" class="btn btn-gold">Join the Community →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="sf-section-dark" style="background:linear-gradient(135deg,var(--forest-dark) 0%,var(--forest) 100%);text-align:center;">
+  <div class="container">
+    <span class="section-label" style="display:block;text-align:center;">Stay Informed</span>
+    <h2 class="display display-sm" style="color:var(--white);">The BC Healthcare Dispatch</h2>
+    <div class="gold-rule centered"></div>
+    <p style="color:rgba(255,255,255,0.5);max-width:500px;margin:0 auto 2.5rem;line-height:1.75;">One email. The build progress, the advocacy wins, the real stories from BC communities. Every week.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Enter your email" />
+      <button class="btn btn-gold" type="submit">Subscribe Free</button>
+    </form>
+    <p class="newsletter-note">No spam. Unsubscribe anytime. Built for people who care about the North.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="sf-footer">
+  <div class="sf-footer-inner">
+    <div>
+      <div class="sf-footer-wordmark">Northern Health <span>Community</span></div>
+      <p class="sf-footer-tagline">Your voice. Your community. Better healthcare.</p>
+      <p style="color:rgba(255,255,255,0.2);font-size:0.75rem;margin-top:0.4rem;">Powered by Elias Range Stays &amp; Elias Range Development · British Columbia</p>
+      <p class="sf-footer-copy mt-2">© 2026 Elias Range Stays · austin@eliasrangestays.ca · (250) 719-8085</p>
+    </div>
+    <div class="sf-footer-links">
+      <a href="#issues">The Issues</a>
+      <a href="#voice">Submit Issue</a>
+      <a href="#volunteer">Volunteer</a>
+      <a href="#media">Stories</a>
+      <a href="#events">Events</a>
+      <a href="#join">Join</a>
+      <a href="https://eliasrangestays.ca" target="_blank">Elias Range Stays</a>
+    </div>
+  </div>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

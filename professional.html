@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Healthcare Professional Portal — BC Healthcare Community</title>
+  <link rel="stylesheet" href="brand.css"/>
+  <style>
+    .pro-hero { background:linear-gradient(135deg,#0a1f12 0%,var(--forest) 100%); padding:4rem 2rem 3rem; text-align:center; }
+    .pro-hero h1 { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.5rem); color:var(--white); margin-bottom:0.5rem; }
+    .pro-hero h1 span { color:var(--gold); }
+    .pro-hero p { color:rgba(255,255,255,0.6); max-width:560px; margin:0.75rem auto 0; font-size:1rem; line-height:1.75; }
+
+    .pro-grid { max-width:1100px; margin:0 auto; padding:3rem 2rem; display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+    .pro-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-sm); }
+    .pro-card-header { padding:1.5rem 2rem; border-bottom:1px solid var(--border); }
+    .pro-card-header h2 { font-family:var(--font-display); font-size:1.3rem; color:var(--forest); margin-bottom:0.25rem; }
+    .pro-card-header p { font-size:0.86rem; color:var(--grey); }
+    .pro-card-body { padding:1.5rem 2rem; }
+    .pro-card-body .sf-field label { color:var(--forest); }
+    .form-submit-btn { width:100%; background:var(--forest); color:var(--white); border:none; padding:0.95rem; border-radius:var(--radius-sm); font-size:1rem; font-weight:700; cursor:pointer; margin-top:0.5rem; transition:all 0.2s; }
+    .form-submit-btn:hover { background:var(--forest-mid); transform:translateY(-1px); }
+    .form-submit-btn.gold { background:var(--gold); color:var(--forest); }
+    .form-submit-btn.gold:hover { background:var(--gold-dark); }
+
+    .insight-item { display:flex; align-items:flex-start; gap:0.75rem; padding:0.85rem 0; border-bottom:1px solid var(--border); }
+    .insight-item:last-child { border-bottom:none; }
+    .insight-icon { font-size:1.3rem; flex-shrink:0; }
+    .insight-item h4 { font-size:0.88rem; font-weight:700; color:var(--forest); margin-bottom:0.15rem; }
+    .insight-item p { font-size:0.82rem; color:var(--grey); line-height:1.5; }
+
+    .checklist { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+    .checklist li { display:flex; align-items:flex-start; gap:0.6rem; font-size:0.88rem; color:var(--dark); }
+    .checklist li::before { content:'✓'; color:var(--green); font-weight:700; flex-shrink:0; }
+
+    .hcp-why { background:var(--light); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.5rem; }
+    .hcp-why h3 { font-size:0.9rem; font-weight:700; color:var(--forest); margin-bottom:0.75rem; }
+    .hcp-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+    .hcp-item { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.85rem; }
+    .hcp-item .hi-icon { font-size:1.2rem; display:block; margin-bottom:0.3rem; }
+    .hcp-item h4 { font-size:0.8rem; font-weight:700; color:var(--forest); margin-bottom:0.15rem; }
+    .hcp-item p { font-size:0.75rem; color:var(--grey); line-height:1.45; }
+
+    .rating-row { display:flex; gap:0.4rem; margin:0.5rem 0; }
+    .rating-star { font-size:1.4rem; cursor:pointer; transition:transform 0.1s; color:#ddd; }
+    .rating-star:hover, .rating-star.active { color:var(--gold); transform:scale(1.1); }
+
+    @media(max-width:800px){ .pro-grid { grid-template-columns:1fr; } .hcp-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav class="sf-nav" id="mainNav"></nav>
+
+<div class="pro-hero">
+  <div class="hero-badge" style="display:inline-block;background:rgba(200,160,70,0.15);border:1px solid rgba(200,160,70,0.3);color:var(--gold);font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;margin-bottom:1.5rem;">🏥 For Healthcare Professionals</div>
+  <h1>Your Expertise <span>Matters Here</span></h1>
+  <p>Physicians, nurses, allied health, and healthcare leaders — your frontline insight is the most powerful data in this platform. Tell us what's really happening. Shape what gets built.</p>
+</div>
+
+<div class="pro-grid">
+
+  <!-- REPORT FROM THE FRONTLINE -->
+  <div class="pro-card">
+    <div class="pro-card-header">
+      <h2>🩺 Report from the Frontline</h2>
+      <p>Share what you're experiencing clinically. This goes directly into our advocacy materials and is treated with the seriousness it deserves.</p>
+    </div>
+    <div class="pro-card-body">
+      <div class="hcp-why">
+        <h3>Why your input carries more weight:</h3>
+        <div class="hcp-grid">
+          <div class="hcp-item"><span class="hi-icon">🏛️</span><h4>Parliamentary Evidence</h4><p>Clinical testimony from healthcare workers is the gold standard in policy submissions.</p></div>
+          <div class="hcp-item"><span class="hi-icon">📰</span><h4>Media Impact</h4><p>Journalists seek healthcare worker voices. Anonymized, your story reaches thousands.</p></div>
+          <div class="hcp-item"><span class="hi-icon">🏗️</span><h4>Shapes What We Build</h4><p>You know what workers need to stay. Tell us — it directly influences our housing design.</p></div>
+          <div class="hcp-item"><span class="hi-icon">🔒</span><h4>Protected</h4><p>Anonymous by default. We never share your identity without explicit consent.</p></div>
+        </div>
+      </div>
+
+      <form id="professional-form" onsubmit="return false">
+        <div class="sf-field">
+          <label>Your Role</label>
+          <select>
+            <option>Physician (GP / Family Medicine)</option>
+            <option>Physician (Specialist)</option>
+            <option>Locum Physician</option>
+            <option>Registered Nurse</option>
+            <option>Nurse Practitioner</option>
+            <option>Travel / Agency Nurse</option>
+            <option>Allied Health Professional</option>
+            <option>Healthcare Administrator</option>
+            <option>Paramedic / EMS</option>
+            <option>Mental Health Professional</option>
+            <option>Other Healthcare Worker</option>
+          </select>
+        </div>
+        <div class="sf-field">
+          <label>Facility / Community (optional — helps us map the data)</label>
+          <input type="text" placeholder="Dawson Creek & District Hospital, Fort St. John Hospital…"/>
+        </div>
+        <div class="sf-field">
+          <label>What are you experiencing?</label>
+          <select>
+            <option>Understaffing / unsafe patient ratios</option>
+            <option>ED closure / reduced capacity</option>
+            <option>Unable to refer patients — nowhere to send them</option>
+            <option>Equipment or infrastructure failure</option>
+            <option>Housing prevented colleague from taking position</option>
+            <option>I am leaving / considering leaving because of housing</option>
+            <option>Burnout / mental health concerns from workload</option>
+            <option>Locum dependency replacing permanent positions</option>
+            <option>Patient harm due to access delays</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="sf-field">
+          <label>Describe the situation</label>
+          <textarea rows="4" placeholder="Be as specific as you're comfortable with. Dates, patient outcomes (anonymized), specific barriers — the more detail, the stronger our case."></textarea>
+        </div>
+        <div class="sf-field">
+          <label>How serious is this? (your clinical assessment)</label>
+          <div class="rating-row">
+            <span class="rating-star" onclick="setRating(1,this)">★</span>
+            <span class="rating-star" onclick="setRating(2,this)">★</span>
+            <span class="rating-star" onclick="setRating(3,this)">★</span>
+            <span class="rating-star" onclick="setRating(4,this)">★</span>
+            <span class="rating-star" onclick="setRating(5,this)">★</span>
+          </div>
+          <p style="font-size:0.75rem;color:var(--grey);">1 = Manageable concern &nbsp;·&nbsp; 5 = Patient safety risk</p>
+        </div>
+        <div class="sf-field">
+          <label>Can we follow up with you? (optional)</label>
+          <input type="email" placeholder="your@email.com — never shared"/>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.6rem;margin:0.75rem 0;">
+          <input type="checkbox" id="anon" checked/>
+          <label for="anon" style="font-size:0.85rem;color:var(--dark);font-weight:normal;cursor:pointer;">Keep my role and location anonymous in public submissions</label>
+        </div>
+        <button type="submit" class="form-submit-btn">Submit Clinical Report →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HOUSING NEED ASSESSMENT + INSIGHTS -->
+  <div>
+
+    <!-- HOUSING NEED -->
+    <div class="pro-card" style="margin-bottom:2rem;">
+      <div class="pro-card-header">
+        <h2>🏠 Housing Needs Assessment</h2>
+        <p>Help us build the right housing. Your specific needs directly shape the Dawson Creek hub design and future builds.</p>
+      </div>
+      <div class="pro-card-body">
+        <form onsubmit="return false">
+          <div class="sf-field">
+            <label>I am currently (or planning to be)</label>
+            <select>
+              <option>Working in BC — seeking better housing</option>
+              <option>Considering a position in BC — need housing info</option>
+              <option>A locum / travel health worker in BC</option>
+              <option>Planning to relocate to a rural BC community</option>
+            </select>
+          </div>
+          <div class="sf-field">
+            <label>Which community or region?</label>
+            <input type="text" placeholder="Dawson Creek, Smithers, Williams Lake…"/>
+          </div>
+          <div class="sf-field">
+            <label>What type of accommodation do you need?</label>
+            <select>
+              <option>Short-stay furnished (days–weeks, locum)</option>
+              <option>Medium-term furnished (1–6 months)</option>
+              <option>Long-term (6+ months, permanent hire)</option>
+              <option>Family-sized (partner / children coming too)</option>
+              <option>Flexibility — depends on the contract</option>
+            </select>
+          </div>
+          <div class="sf-field">
+            <label>What would make you choose a position in a rural BC community?</label>
+            <textarea rows="3" placeholder="Quality housing, school access, partner employment, community services, internet, amenities…"></textarea>
+          </div>
+          <div class="sf-field">
+            <label>What rate would you consider reasonable for fully-furnished, managed accommodation?</label>
+            <select>
+              <option>Under $3,000/month</option>
+              <option>$3,000–$4,000/month</option>
+              <option>$4,000–$5,000/month</option>
+              <option>$5,000+/month</option>
+              <option>Doesn't matter — employer pays</option>
+            </select>
+          </div>
+          <button type="submit" class="form-submit-btn gold">Submit Housing Assessment →</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- WHAT WE DO WITH IT -->
+    <div class="pro-card">
+      <div class="pro-card-header">
+        <h2>📊 How Your Input Is Used</h2>
+        <p>Nothing goes into a drawer. Every piece of professional insight has a direct application.</p>
+      </div>
+      <div class="pro-card-body">
+        <div class="insight-item"><span class="insight-icon">🏛️</span><div><h4>Parliamentary Submissions</h4><p>Clinical reports feed directly into the briefing package delivered to MPs and federal ministers. Anonymous quotes from healthcare workers are the most effective political evidence available.</p></div></div>
+        <div class="insight-item"><span class="insight-icon">🏗️</span><div><h4>Building Design</h4><p>Housing needs assessments directly inform the unit mix, amenities, and lease structure of the Dawson Creek hub and future builds. You're designing your own housing.</p></div></div>
+        <div class="insight-item"><span class="insight-icon">📰</span><div><h4>Media &amp; Public Advocacy</h4><p>Healthcare worker stories — with permission — are shared with journalists who cover rural health. Your anonymous account gives the crisis a professional, credible voice.</p></div></div>
+        <div class="insight-item"><span class="insight-icon">📊</span><div><h4>System Data</h4><p>Pattern data (closures, shortages, infrastructure failures) is compiled into documented evidence submitted to Northern Health, BC Health, and federal health bodies.</p></div></div>
+        <div class="insight-item"><span class="insight-icon">🤝</span><div><h4>Peer Connection</h4><p>Healthcare workers in the same communities are connected to each other — anonymously at first, optionally by name. You're not alone in what you're experiencing.</p></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+<script>
+function setRating(val, el) {
+  const stars = el.parentElement.querySelectorAll('.rating-star');
+  stars.forEach((s,i) => s.classList.toggle('active', i < val));
+}
+</script>
+</body>
+</html>

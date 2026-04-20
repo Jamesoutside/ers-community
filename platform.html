@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>BC Healthcare Community — The Platform</title>
+  <link rel="stylesheet" href="brand.css"/>
+  <style>
+    /* ── LAYOUT ── */
+    .platform-wrap { display:grid; grid-template-columns:260px 1fr 300px; gap:0; min-height:calc(100vh - 66px); }
+    .sidebar-left  { background:var(--white); border-right:1px solid var(--border); padding:1.5rem 1rem; position:sticky; top:66px; height:calc(100vh - 66px); overflow-y:auto; }
+    .platform-main { padding:1.75rem; background:var(--off-white); overflow-y:auto; }
+    .sidebar-right { background:var(--white); border-left:1px solid var(--border); padding:1.5rem 1rem; position:sticky; top:66px; height:calc(100vh - 66px); overflow-y:auto; }
+
+    /* ── SIDEBAR ── */
+    .sb-section { margin-bottom:2rem; }
+    .sb-label { font-size:0.65rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--grey); margin-bottom:0.6rem; display:block; padding:0 0.5rem; }
+    .sb-link { display:flex; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; border-radius:var(--radius-md); font-size:0.88rem; font-weight:500; color:var(--dark); text-decoration:none; transition:all 0.15s; cursor:pointer; border:none; background:none; width:100%; text-align:left; }
+    .sb-link:hover { background:var(--light); color:var(--forest); }
+    .sb-link.active { background:var(--light); color:var(--forest); font-weight:700; }
+    .sb-link .sb-icon { font-size:1rem; width:1.4rem; flex-shrink:0; }
+    .sb-link .sb-count { margin-left:auto; background:var(--light); border:1px solid var(--border); border-radius:100px; font-size:0.68rem; font-weight:700; color:var(--grey); padding:0.1rem 0.45rem; }
+    .sb-link .sb-count.red { background:#fff0f0; border-color:#f0c0c0; color:#b54040; }
+    .sb-divider { height:1px; background:var(--border); margin:0.75rem 0.5rem; }
+
+    /* ── STAT STRIP ── */
+    .stat-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:1.5rem; }
+    .stat-cell { background:var(--white); padding:1rem; text-align:center; }
+    .stat-cell .sc-num { font-family:var(--font-display); font-size:1.6rem; font-weight:900; color:var(--forest); display:block; line-height:1; }
+    .stat-cell .sc-lbl { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--grey); margin-top:0.25rem; display:block; }
+
+    /* ── FILTER BAR ── */
+    #filter-bar { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+    .filter-tab { padding:0.4rem 1rem; border-radius:100px; font-size:0.8rem; font-weight:600; border:1.5px solid var(--border); background:var(--white); color:var(--grey); cursor:pointer; transition:all 0.15s; }
+    .filter-tab:hover { border-color:var(--forest); color:var(--forest); }
+    .filter-tab.active { background:var(--forest); color:var(--white); border-color:var(--forest); }
+    .filter-tab.red { border-color:#f0c0c0; color:#b54040; }
+    .filter-tab.red.active { background:#b54040; border-color:#b54040; color:white; }
+
+    /* ── ISSUE ITEMS ── */
+    #issue-wall { display:flex; flex-direction:column; gap:0.85rem; }
+    .issue-item {
+      background:var(--white); border:1px solid var(--border);
+      border-radius:var(--radius-lg); padding:1.25rem;
+      display:flex; gap:1rem; transition:all 0.2s;
+    }
+    .issue-item:hover { box-shadow:var(--shadow-sm); border-color:rgba(200,160,70,0.3); }
+    .issue-item.urgent { border-left:3px solid #b54040; }
+    .ii-left { display:flex; flex-direction:column; align-items:center; gap:0.2rem; min-width:44px; }
+    .ii-upvotes { display:flex; flex-direction:column; align-items:center; cursor:pointer; padding:0.4rem 0.6rem; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--off-white); transition:all 0.15s; }
+    .ii-upvotes:hover { border-color:var(--gold); color:var(--gold); }
+    .ii-count { font-weight:800; font-size:1rem; line-height:1; color:var(--forest); }
+    .ii-label { font-size:0.65rem; color:var(--grey); }
+    .ii-body { flex:1; }
+    .ii-meta { display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap; margin-bottom:0.5rem; }
+    .ii-type { font-size:0.78rem; font-weight:700; color:var(--forest); }
+    .ii-location { font-size:0.75rem; color:var(--grey); }
+    .ii-time { font-size:0.72rem; color:var(--grey); margin-left:auto; }
+    .ii-text { font-size:0.9rem; color:var(--dark); line-height:1.6; margin-bottom:0.6rem; font-style:italic; }
+    .ii-actions { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .ii-btn { font-size:0.75rem; font-weight:600; padding:0.3rem 0.75rem; border-radius:100px; border:1px solid var(--border); background:var(--off-white); color:var(--grey); cursor:pointer; transition:all 0.15s; }
+    .ii-btn:hover { border-color:var(--gold); color:var(--forest); background:var(--gold-light); }
+
+    /* ── SUBMIT PANEL ── */
+    .submit-panel { background:linear-gradient(135deg,var(--forest) 0%,var(--forest-mid) 100%); border-radius:var(--radius-lg); padding:1.5rem; margin-bottom:1.5rem; color:white; }
+    .submit-panel h3 { font-family:var(--font-display); font-size:1.1rem; margin-bottom:0.3rem; }
+    .submit-panel p { font-size:0.82rem; color:rgba(255,255,255,0.65); margin-bottom:1rem; }
+    .submit-panel .sf-field label { color:rgba(255,255,255,0.8); }
+    .submit-panel .sf-field input,
+    .submit-panel .sf-field select,
+    .submit-panel .sf-field textarea { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white; }
+    .submit-panel .sf-field input::placeholder,
+    .submit-panel .sf-field textarea::placeholder { color:rgba(255,255,255,0.35); }
+
+    /* ── RIGHT SIDEBAR ── */
+    .rs-card { background:var(--off-white); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.1rem; margin-bottom:1rem; }
+    .rs-card h4 { font-size:0.85rem; font-weight:700; color:var(--forest); margin-bottom:0.6rem; }
+    .rs-item { display:flex; align-items:center; gap:0.5rem; padding:0.4rem 0; border-bottom:0.5pt solid var(--border); font-size:0.82rem; color:var(--dark); }
+    .rs-item:last-child { border-bottom:none; }
+    .rs-item .rs-icon { font-size:1rem; flex-shrink:0; }
+    .rs-item .rs-detail { flex:1; line-height:1.4; }
+    .rs-item .rs-detail small { color:var(--grey); font-size:0.72rem; display:block; }
+    .rs-item .rs-badge { font-size:0.65rem; font-weight:700; padding:0.1rem 0.4rem; border-radius:100px; }
+    .trending-tag { display:inline-block; padding:0.25rem 0.6rem; margin:0.2rem; border-radius:100px; font-size:0.75rem; font-weight:600; border:1px solid var(--border); color:var(--dark); cursor:pointer; transition:all 0.15s; }
+    .trending-tag:hover { border-color:var(--forest); color:var(--forest); background:var(--light); }
+
+    /* ── LOAD MORE ── */
+    .load-more { text-align:center; padding:1.5rem 0; }
+
+    @media(max-width:1100px){ .platform-wrap { grid-template-columns:220px 1fr; } .sidebar-right { display:none; } }
+    @media(max-width:750px){ .platform-wrap { grid-template-columns:1fr; } .sidebar-left { display:none; } .stat-strip { grid-template-columns:repeat(3,1fr); } }
+  </style>
+</head>
+<body>
+<nav class="sf-nav" id="mainNav"></nav>
+
+<div class="platform-wrap">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left">
+    <div class="sb-section">
+      <span class="sb-label">The Issue Wall</span>
+      <button class="sb-link active" onclick="filterIssues('all',this)"><span class="sb-icon">🏠</span> All Issues <span class="sb-count red">847</span></button>
+      <button class="sb-link" onclick="filterIssues('urgent',this)"><span class="sb-icon">🔴</span> Urgent <span class="sb-count red">43</span></button>
+      <button class="sb-link" onclick="filterIssues('hcp',this)"><span class="sb-icon">🏥</span> From Healthcare Workers <span class="sb-count">124</span></button>
+    </div>
+
+    <div class="sb-divider"></div>
+
+    <div class="sb-section">
+      <span class="sb-label">Issue Type</span>
+      <button class="sb-link" onclick="filterIssues('ed closure',this)"><span class="sb-icon">🚨</span> ED Closures <span class="sb-count red">89</span></button>
+      <button class="sb-link" onclick="filterIssues('staffing',this)"><span class="sb-icon">👨‍⚕️</span> Staffing Shortages <span class="sb-count red">201</span></button>
+      <button class="sb-link" onclick="filterIssues('no family',this)"><span class="sb-icon">🩺</span> No Family Doctor <span class="sb-count">156</span></button>
+      <button class="sb-link" onclick="filterIssues('wait',this)"><span class="sb-icon">⏳</span> Wait Times <span class="sb-count">134</span></button>
+      <button class="sb-link" onclick="filterIssues('mental',this)"><span class="sb-icon">🧠</span> Mental Health <span class="sb-count">97</span></button>
+      <button class="sb-link" onclick="filterIssues('housing',this)"><span class="sb-icon">🏠</span> Housing Barrier <span class="sb-count">78</span></button>
+      <button class="sb-link" onclick="filterIssues('infrastructure',this)"><span class="sb-icon">🏗️</span> Infrastructure <span class="sb-count">55</span></button>
+      <button class="sb-link" onclick="filterIssues('access',this)"><span class="sb-icon">🚗</span> Access & Distance <span class="sb-count">37</span></button>
+    </div>
+
+    <div class="sb-divider"></div>
+
+    <div class="sb-section">
+      <span class="sb-label">Region</span>
+      <button class="sb-link"><span class="sb-icon">🌲</span> Northeast BC <span class="sb-count">312</span></button>
+      <button class="sb-link"><span class="sb-icon">🏔️</span> Northern BC <span class="sb-count">198</span></button>
+      <button class="sb-link"><span class="sb-icon">🌾</span> Interior BC <span class="sb-count">174</span></button>
+      <button class="sb-link"><span class="sb-icon">🌊</span> Island & Coast <span class="sb-count">98</span></button>
+      <button class="sb-link"><span class="sb-icon">🏙️</span> Lower Mainland <span class="sb-count">65</span></button>
+    </div>
+
+    <div class="sb-divider"></div>
+
+    <div class="sb-section">
+      <span class="sb-label">My Account</span>
+      <a href="professional.html" class="sb-link"><span class="sb-icon">🏥</span> Healthcare Professional Portal</a>
+      <a href="volunteer.html" class="sb-link"><span class="sb-icon">🤝</span> Volunteer Hub</a>
+      <a href="#" class="sb-link"><span class="sb-icon">📬</span> My Submissions</a>
+      <a href="#" class="sb-link"><span class="sb-icon">🏅</span> Recognition Profile</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="platform-main">
+
+    <!-- STAT STRIP -->
+    <div class="stat-strip">
+      <div class="stat-cell"><span class="sc-num" data-count="847">0</span><span class="sc-lbl">Issues Reported</span></div>
+      <div class="stat-cell"><span class="sc-num" data-count="63">0</span><span class="sc-lbl">Communities</span></div>
+      <div class="stat-cell"><span class="sc-num" data-count="124">0</span><span class="sc-lbl">Health Professionals</span></div>
+      <div class="stat-cell"><span class="sc-num" data-count="312">0</span><span class="sc-lbl">Volunteers</span></div>
+      <div class="stat-cell"><span class="sc-num" data-count="891">0</span><span class="sc-lbl">Letters to MPs</span></div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div id="filter-bar">
+      <div class="filter-tab active" data-filter="all">🏠 All Issues</div>
+      <div class="filter-tab red active-red" data-filter="urgent">🔴 Urgent</div>
+      <div class="filter-tab" data-filter="hcp">🏥 From Health Workers</div>
+      <div class="filter-tab" data-filter="ED Closure">ED Closures</div>
+      <div class="filter-tab" data-filter="staffing">Staffing</div>
+      <div class="filter-tab" data-filter="wait">Wait Times</div>
+      <div class="filter-tab" data-filter="mental">Mental Health</div>
+      <div class="filter-tab" data-filter="housing">Housing</div>
+    </div>
+
+    <!-- ISSUE WALL -->
+    <div id="issue-wall"></div>
+
+    <div class="load-more">
+      <button class="btn btn-outline-gold">Load More Issues</button>
+      <p style="font-size:0.78rem;color:var(--grey);margin-top:0.5rem;">Showing 8 of 847 issues · Sorted by community support</p>
+    </div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right">
+
+    <!-- SUBMIT -->
+    <div class="submit-panel">
+      <h3>Report an Issue</h3>
+      <p>Your experience becomes community evidence. Takes 60 seconds.</p>
+      <form id="community-form" onsubmit="return false">
+        <div class="sf-field">
+          <label>I am a…</label>
+          <select>
+            <option>BC Resident</option>
+            <option>Healthcare Worker</option>
+            <option>Patient / Family Member</option>
+            <option>Community Leader</option>
+          </select>
+        </div>
+        <div class="sf-field">
+          <label>Issue Type</label>
+          <select>
+            <option>ED Closure</option>
+            <option>No Family Doctor</option>
+            <option>Staffing Shortage</option>
+            <option>Wait Times</option>
+            <option>Mental Health Gap</option>
+            <option>Housing Barrier</option>
+            <option>Infrastructure</option>
+            <option>Access & Distance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="sf-field">
+          <label>Your community</label>
+          <input type="text" placeholder="Dawson Creek, Smithers…"/>
+        </div>
+        <div class="sf-field">
+          <label>Your story</label>
+          <textarea rows="3" placeholder="What happened? Be specific — details create impact."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Submit Issue →</button>
+      </form>
+    </div>
+
+    <!-- TRENDING -->
+    <div class="rs-card">
+      <h4>🔥 Trending This Week</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:0.25rem;">
+        <span class="trending-tag">#EDClosures</span>
+        <span class="trending-tag">#NoGP</span>
+        <span class="trending-tag">#NorthernBC</span>
+        <span class="trending-tag">#HealthcareHousing</span>
+        <span class="trending-tag">#WaitTimes</span>
+        <span class="trending-tag">#NurseShortage</span>
+        <span class="trending-tag">#MentalHealthGap</span>
+        <span class="trending-tag">#OSCCApplication</span>
+      </div>
+    </div>
+
+    <!-- RECENT ACTIONS -->
+    <div class="rs-card">
+      <h4>⚡ Community in Action</h4>
+      <div class="rs-item"><span class="rs-icon">✉️</span><div class="rs-detail">Letter sent to MP — Peace River<small>5 min ago · Resident, Chetwynd</small></div></div>
+      <div class="rs-item"><span class="rs-icon">🏥</span><div class="rs-detail">Physician reported: ED closed 11pm–6am<small>12 min ago · Dawson Creek</small></div></div>
+      <div class="rs-item"><span class="rs-icon">❤️</span><div class="rs-detail">47 people supported: "No GP for 14 months"<small>18 min ago · Chetwynd</small></div></div>
+      <div class="rs-item"><span class="rs-icon">🤝</span><div class="rs-detail">New volunteer: Story Collector role<small>31 min ago · Fort St. John</small></div></div>
+      <div class="rs-item"><span class="rs-icon">📰</span><div class="rs-detail">Issue submitted to CBC BC journalist<small>45 min ago · Platform team</small></div></div>
+    </div>
+
+    <!-- WHAT HAPPENS TO YOUR ISSUE -->
+    <div class="rs-card">
+      <h4>🔄 What Happens to Your Report</h4>
+      <div style="display:flex;flex-direction:column;gap:0.5rem;font-size:0.8rem;color:var(--grey);">
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;"><span style="color:var(--forest);font-weight:700;">1.</span><span>Goes live on the Issue Wall immediately</span></div>
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;"><span style="color:var(--forest);font-weight:700;">2.</span><span>Community can upvote and add solidarity</span></div>
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;"><span style="color:var(--forest);font-weight:700;">3.</span><span>Patterns feed into our MP briefings</span></div>
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;"><span style="color:var(--forest);font-weight:700;">4.</span><span>High-vote issues go to media contacts</span></div>
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;"><span style="color:var(--forest);font-weight:700;">5.</span><span>Used in federal grant applications</span></div>
+        <div style="display:flex;gap:0.5rem;align-items:flex-start;"><span style="color:var(--forest);font-weight:700;">6.</span><span>Informs where we build housing next</span></div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div style="display:flex;flex-direction:column;gap:0.5rem;margin-top:0.5rem;">
+      <a href="professional.html" class="btn btn-forest" style="justify-content:center;font-size:0.85rem;">🏥 Healthcare Professional Portal</a>
+      <a href="volunteer.html" class="btn btn-outline-gold" style="justify-content:center;font-size:0.85rem;">🤝 Volunteer Hub</a>
+      <a href="write-mp.html" class="btn btn-gold" style="justify-content:center;font-size:0.85rem;">✉️ Write to Your MP</a>
+    </div>
+
+  </aside>
+</div>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+<script>
+function filterIssues(filter, el) {
+  document.querySelectorAll('.sidebar-left .sb-link').forEach(l => l.classList.remove('active'));
+  if(el) el.classList.add('active');
+}
+</script>
+</body>
+</html>

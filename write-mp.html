@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Write to Your MP — BC Healthcare Community</title>
+  <link rel="stylesheet" href="brand.css"/>
+  <style>
+    .mp-hero { background:linear-gradient(135deg,#0a0f1a 0%,#1d3d6e 100%); padding:3.5rem 2rem 2.5rem; text-align:center; }
+    .mp-hero h1 { font-family:var(--font-display); font-size:clamp(1.8rem,4vw,3rem); color:white; margin-bottom:0.5rem; }
+    .mp-hero h1 span { color:var(--gold); }
+    .mp-hero p { color:rgba(255,255,255,0.6); max-width:540px; margin:0.5rem auto; font-size:0.97rem; line-height:1.75; }
+    .mp-wrap { max-width:1000px; margin:0 auto; padding:2.5rem 2rem; display:grid; grid-template-columns:1fr 420px; gap:2rem; }
+    .letter-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem; box-shadow:var(--shadow-sm); }
+    .letter-card h2 { font-family:var(--font-display); font-size:1.2rem; color:var(--forest); margin-bottom:1rem; }
+    .mp-form-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-xl); padding:2rem; box-shadow:var(--shadow-sm); }
+    .mp-form-card h2 { font-family:var(--font-display); font-size:1.2rem; color:var(--forest); margin-bottom:0.25rem; }
+    .mp-form-card p { font-size:0.84rem; color:var(--grey); margin-bottom:1.25rem; }
+    .form-submit-btn { width:100%; background:var(--gold); color:var(--forest); border:none; padding:0.95rem; border-radius:var(--radius-sm); font-size:1rem; font-weight:800; cursor:pointer; margin-top:0.5rem; transition:all 0.2s; }
+    .form-submit-btn:hover { background:var(--gold-dark); transform:translateY(-1px); }
+    .letter-preview {
+      background:var(--off-white); border:1px solid var(--border); border-radius:var(--radius-lg);
+      padding:1.75rem; font-size:0.9rem; line-height:1.8; color:var(--dark);
+      white-space:pre-wrap; font-family:'Georgia',serif; min-height:400px;
+    }
+    .letter-preview .placeholder { color:var(--gold-dark); font-style:italic; }
+    .counter-strip { display:flex; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:2rem; }
+    .counter-cell { flex:1; background:var(--white); padding:0.85rem; text-align:center; }
+    .counter-cell .cc-num { font-family:var(--font-display); font-size:1.5rem; font-weight:900; color:var(--forest); display:block; line-height:1; }
+    .counter-cell .cc-lbl { font-size:0.65rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--grey); margin-top:0.2rem; display:block; }
+    .mp-finder { background:var(--light); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.25rem; margin-bottom:1.25rem; }
+    .mp-finder h4 { font-size:0.88rem; font-weight:700; color:var(--forest); margin-bottom:0.6rem; }
+    .mp-result { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); padding:0.85rem 1rem; display:none; margin-top:0.6rem; }
+    .mp-result.show { display:block; }
+    .mp-result h5 { font-size:0.9rem; font-weight:700; color:var(--forest); }
+    .mp-result p { font-size:0.8rem; color:var(--grey); }
+    .copy-btn { background:var(--forest); color:white; border:none; padding:0.6rem 1.2rem; border-radius:var(--radius-sm); font-size:0.82rem; font-weight:700; cursor:pointer; transition:all 0.15s; margin-top:0.75rem; }
+    .copy-btn:hover { background:var(--forest-mid); }
+    @media(max-width:850px){ .mp-wrap { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<nav class="sf-nav" id="mainNav"></nav>
+
+<div class="mp-hero">
+  <div class="hero-badge" style="display:inline-block;background:rgba(200,160,70,0.15);border:1px solid rgba(200,160,70,0.3);color:var(--gold);font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.4rem 1.1rem;border-radius:100px;margin-bottom:1.25rem;">✉️ Write to Your MP</div>
+  <h1>One Letter From You<br>Is <span>Political Currency</span></h1>
+  <p>A personalized letter from a real constituent carries more weight than a thousand form emails. Customize the template below and send it directly to your Member of Parliament. Takes 3 minutes.</p>
+</div>
+
+<div class="mp-wrap">
+
+  <!-- LEFT — LETTER BUILDER -->
+  <div>
+    <div class="counter-strip">
+      <div class="counter-cell"><span class="cc-num" data-count="891">0</span><span class="cc-lbl">Letters Sent</span></div>
+      <div class="counter-cell"><span class="cc-num" data-count="48">0</span><span class="cc-lbl">MPs Contacted</span></div>
+      <div class="counter-cell"><span class="cc-num" data-count="12">0</span><span class="cc-lbl">MP Responses</span></div>
+    </div>
+
+    <div class="letter-card">
+      <h2>📝 Your Letter — Customize It</h2>
+      <div class="letter-preview" id="letter-output">
+Dear <span class="placeholder">[MP Name]</span>,
+
+I am writing to you as a constituent of <span class="placeholder">[Your Riding]</span> and a <span class="placeholder">[your role — resident / healthcare worker / parent / community leader]</span> in <span class="placeholder">[Your Community]</span>, British Columbia.
+
+I am writing because the healthcare system in our region is in crisis — and I believe federal action is urgently needed.
+
+<span class="placeholder">[Your personal experience — what have you or someone you know experienced? Be specific: closed EDs, no family doctor, long drives for care, a nurse who left, a physician who couldn't find housing.]</span>
+
+I understand that Elias Range Development has submitted a Phase 1 application to NRCan's Off Site Construction Challenge for a 32-unit modular healthcare worker housing hub in Dawson Creek — backed by Northern Health, the City of Dawson Creek, and YMCA BC. This is a shovel-ready, community-backed solution to the root cause of the staffing crisis: the absence of quality housing for healthcare workers.
+
+I am respectfully asking you to:
+
+1. Contact the Minister of Natural Resources to support the Elias Range Development OSCC Phase 1 application and request expedited review.
+
+2. Raise the healthcare staffing and housing crisis in rural BC with the Minister of Health as a systemic issue requiring federal coordination.
+
+3. Champion a BC Healthcare Workforce Housing Framework — a federal-provincial approach using the Dawson Creek hub as its first chapter.
+
+The Canada Health Act promises every Canadian comparable access to healthcare regardless of where they live. That promise is not being kept in rural BC. I am asking you to be the MP who changes that.
+
+Thank you for your service to our community.
+
+Sincerely,
+<span class="placeholder">[Your Full Name]</span>
+<span class="placeholder">[Your Address]</span>
+<span class="placeholder">[Your Email / Phone]</span>
+      </div>
+      <div style="display:flex;gap:0.75rem;margin-top:1rem;flex-wrap:wrap;">
+        <button class="copy-btn" onclick="copyLetter()">📋 Copy Letter</button>
+        <button class="copy-btn" style="background:var(--gold);color:var(--forest);" onclick="window.print()">🖨️ Print</button>
+        <button class="copy-btn" style="background:var(--sky);" onclick="emailLetter()">📧 Open in Email</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — FORM -->
+  <div class="mp-form-card">
+
+    <!-- MP FINDER -->
+    <div class="mp-finder">
+      <h4>🔍 Find Your MP</h4>
+      <div class="sf-field" style="margin-bottom:0.5rem;">
+        <input type="text" id="postal-input" placeholder="Enter your postal code (e.g. V1G 1A1)" oninput="findMP(this.value)"/>
+      </div>
+      <div class="mp-result" id="mp-result"></div>
+    </div>
+
+    <h2>Personalize Your Letter</h2>
+    <p>Fill in your details and your personal experience. The more personal, the more powerful.</p>
+
+    <div class="sf-field"><label>Your Name</label><input type="text" id="f-name" placeholder="Full name" oninput="updateLetter()"/></div>
+    <div class="sf-field"><label>Your Community</label><input type="text" id="f-community" placeholder="Dawson Creek, Fort St. John…" oninput="updateLetter()"/></div>
+    <div class="sf-field">
+      <label>I am a…</label>
+      <select id="f-role" onchange="updateLetter()">
+        <option value="resident">Resident</option>
+        <option value="healthcare worker">Healthcare Worker</option>
+        <option value="parent">Parent</option>
+        <option value="community leader">Community Leader</option>
+        <option value="patient">Patient</option>
+        <option value="business owner">Business Owner</option>
+      </select>
+    </div>
+    <div class="sf-field"><label>Your MP's Name</label><input type="text" id="f-mp" placeholder="Bob Zimmer / your MP's name" oninput="updateLetter()"/></div>
+    <div class="sf-field"><label>Your Riding</label><input type="text" id="f-riding" placeholder="Peace River–Westlock" oninput="updateLetter()"/></div>
+    <div class="sf-field">
+      <label>Your Personal Experience <span style="color:var(--red);font-size:0.8rem;">— This is what makes it powerful</span></label>
+      <textarea id="f-story" rows="5" placeholder="What happened to you or someone in your community? Closed ED, no family doctor, nurse who left, 3-hour drive for care? The more specific, the more impact." oninput="updateLetter()"></textarea>
+    </div>
+    <div class="sf-field"><label>Your Address (for the letter)</label><input type="text" id="f-address" placeholder="123 Main Street, Dawson Creek BC" oninput="updateLetter()"/></div>
+    <div class="sf-field"><label>Your Email</label><input type="email" id="f-email" placeholder="your@email.com" oninput="updateLetter()"/></div>
+
+    <button type="button" class="form-submit-btn" onclick="emailLetter()">📧 Send to My MP →</button>
+    <p style="font-size:0.75rem;color:var(--grey);margin-top:0.5rem;text-align:center;">Opens your email app with the letter pre-filled. You review and send.</p>
+  </div>
+
+</div>
+
+<script src="nav.js"></script>
+<script src="app.js"></script>
+<script>
+// MP lookup (simplified — real implementation would use Elections Canada API)
+const MP_DATA = {
+  'V1G': { name: 'Bob Zimmer', riding: 'Peace River–Westlock', email: 'bob.zimmer@parl.gc.ca' },
+  'V2N': { name: 'Todd Doherty', riding: 'Cariboo–Prince George', email: 'todd.doherty@parl.gc.ca' },
+  'V2L': { name: 'Todd Doherty', riding: 'Cariboo–Prince George', email: 'todd.doherty@parl.gc.ca' },
+  'V8J': { name: 'Taylor Bachrach', riding: 'Skeena–Bulkley Valley', email: 'taylor.bachrach@parl.gc.ca' },
+};
+
+function findMP(postal) {
+  const code = postal.replace(/\s/g,'').toUpperCase().slice(0,3);
+  const mp = MP_DATA[code];
+  const el = document.getElementById('mp-result');
+  if(mp) {
+    el.className = 'mp-result show';
+    el.innerHTML = `<h5>🏛️ ${mp.name}</h5><p>${mp.riding}<br><a href="mailto:${mp.email}" style="color:var(--sky);">${mp.email}</a></p>`;
+    document.getElementById('f-mp').value = mp.name;
+    document.getElementById('f-riding').value = mp.riding;
+    updateLetter();
+  } else if(postal.length >= 3) {
+    el.className = 'mp-result show';
+    el.innerHTML = `<p style="font-size:0.82rem;color:var(--grey);">MP not found for this postal code. <a href="https://www.ourcommons.ca/members/en" target="_blank" style="color:var(--sky);">Find your MP at ourcommons.ca →</a></p>`;
+  } else { el.className = 'mp-result'; }
+}
+
+function get(id) { const el=document.getElementById(id); return el ? el.value : ''; }
+
+function updateLetter() {
+  const name = get('f-name') || '[Your Full Name]';
+  const community = get('f-community') || '[Your Community]';
+  const role = get('f-role') || 'resident';
+  const mp = get('f-mp') || '[MP Name]';
+  const riding = get('f-riding') || '[Your Riding]';
+  const story = get('f-story') || '[Your personal experience — what have you or someone you know experienced? Be specific: closed EDs, no family doctor, long drives for care, a nurse who left, a physician who couldn\'t find housing.]';
+  const address = get('f-address') || '[Your Address]';
+  const email = get('f-email') || '[Your Email]';
+
+  document.getElementById('letter-output').innerHTML = `Dear ${escHtml(mp)},
+
+I am writing to you as a constituent of ${escHtml(riding)} and a ${escHtml(role)} in ${escHtml(community)}, British Columbia.
+
+I am writing because the healthcare system in our region is in crisis — and I believe federal action is urgently needed.
+
+${escHtml(story)}
+
+I understand that Elias Range Development has submitted a Phase 1 application to NRCan's Off Site Construction Challenge for a 32-unit modular healthcare worker housing hub in Dawson Creek — backed by Northern Health, the City of Dawson Creek, and YMCA BC. This is a shovel-ready, community-backed solution to the root cause of the staffing crisis: the absence of quality housing for healthcare workers.
+
+I am respectfully asking you to:
+
+1. Contact the Minister of Natural Resources to support the Elias Range Development OSCC Phase 1 application and request expedited review.
+
+2. Raise the healthcare staffing and housing crisis in rural BC with the Minister of Health as a systemic issue requiring federal coordination.
+
+3. Champion a BC Healthcare Workforce Housing Framework — a federal-provincial approach using the Dawson Creek hub as its first chapter.
+
+The Canada Health Act promises every Canadian comparable access to healthcare regardless of where they live. That promise is not being kept in rural BC. I am asking you to be the MP who changes that.
+
+Thank you for your service to our community.
+
+Sincerely,
+${escHtml(name)}
+${escHtml(address)}
+${escHtml(email)}`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function copyLetter() {
+  const text = document.getElementById('letter-output').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy Letter', 2000);
+  });
+}
+
+function emailLetter() {
+  const mpEl = document.getElementById('f-mp');
+  const postal = document.getElementById('postal-input').value.replace(/\s/g,'').toUpperCase().slice(0,3);
+  const mpData = MP_DATA[postal];
+  const to = mpData ? mpData.email : '';
+  const subject = encodeURIComponent('Re: BC Healthcare Staffing & Housing Crisis — Constituent Request for Federal Action');
+  const body = encodeURIComponent(document.getElementById('letter-output').innerText);
+  window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+}
+</script>
+</body>
+</html>
